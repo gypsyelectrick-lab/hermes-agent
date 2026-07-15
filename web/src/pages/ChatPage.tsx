@@ -717,7 +717,12 @@ export default function ChatPage({ isActive = true }: { isActive?: boolean }) {
       textarea.setAttribute("autocomplete", "off");
       textarea.setAttribute("autocorrect", "off");
       textarea.setAttribute("autocapitalize", "off");
-      textarea.setAttribute("spellcheck", "false");
+      // Enable native spellcheck — xterm hardcodes spellcheck="false" at
+      // textarea creation (CoreBrowserTerminal.ts:450), but the textarea is
+      // already positioned under the cursor and populated with the selected
+      // word by xterm's rightClickHandler (Clipboard.ts:83-93).  Flipping
+      // this to true is sufficient; no overlay needed.
+      textarea.setAttribute("spellcheck", "true");
 
       const isMobileLike =
         typeof navigator !== "undefined" &&
